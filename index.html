@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assonometria isometrica passo passo</title>
+<meta name="claude:search" content="Animazione passo passo della costruzione dell’assonometria isometrica di un parallelepipedo con squadre da disegno. Lo studente avanza tra le fasi, legge le indicazioni e può ascoltarle ad alta voce.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eef2;--paper:#fff;--ink:#17222e;--thin:#8894a0;--now:#c4400c;--sq:#2492d1;--f1:#fbdf92;--f2:#fac57a;--f3:#fdf7d6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f161d;--paper:#18222c;--ink:#eef3f7;--thin:#7f8d9b;--now:#ff8a55;--sq:#55b6ee;--f1:#66551f;--f2:#7a4c22;--f3:#45452c}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.55 'Atkinson Hyperlegible',Verdana,sans-serif}
+main{max-width:1150px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+h1{grid-column:1/-1;margin:0;font-size:1.6rem}
+svg{width:100%;max-height:86vh;background:var(--paper);border-radius:6px}
+h2{font-size:1.3rem;margin:.2em 0}
+button,select{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--ink);color:var(--paper)}button:disabled{opacity:.35}:focus-visible{outline:3px solid var(--sq)}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#tip{border-left:5px solid var(--sq);padding-left:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+text{fill:var(--ink);font-size:17px;font-weight:700}
+</style></head><body><main>
+<h1>Assonometria isometrica di un parallelepipedo</h1>
+<svg id="s" viewBox="-180 0 780 700" role="img" aria-label="Disegno della costruzione"></svg>
+<section>
+<div aria-live="polite"><div id="n"></div><h2 id="t"></h2><p id="d"></p><p id="tip"></p></div>
+<div class="r"><button id="prev">Indietro</button><button id="next" class="p">Avanti</button><button id="again">Rivedi il passo</button></div>
+<div class="r"><button id="say">🔊 Leggi ad alta voce</button><button id="stop">Ferma voce</button>
+<label>Velocità <select id="rate"><option value="0.75">Lenta</option><option value="0.95" selected>Normale</option><option value="1.2">Veloce</option></select></label></div>
+<label><input type="checkbox" id="auto"> Leggi automaticamente ogni nuovo passo</label>
+<p id="msg" role="status"></p>
+</section></main>
+<script>
+const $=i=>document.getElementById(i),c=Math.cos(Math.PI/6),k=3;
+const P=(x,y,z=0)=>[230+k*(x-y)*c,640-k*((x+y)*.5+z)];
+const A=P(0,0),B=P(80,0),C=P(80,48),D=P(0,48),E=P(0,0,100),F=P(80,0,100),G=P(80,48,100),H=P(0,48,100),V={A,B,C,D,E,F,G,H};
+// segmento: [da, a, squadra (1, 2, 'v'), tipo]
+const L=(a,b,q,y='t')=>[a,b,q,y], ink=(s,y)=>s.split(' ').map(e=>L(V[e[0]],V[e[1]],0,y));
+const S=[
+['Il dato: le proiezioni ortogonali','Osserva il disegno in alto a sinistra. Il parallelepipedo ha lo spigolo AB di 80 millimetri, lo spigolo AD di 48 millimetri e l’altezza di 100 millimetri.','In assonometria isometrica le tre misure si riportano in grandezza reale: il rapporto è 1 a 1 a 1. Si trascura la piccola riduzione teorica di circa 0,82.',[]],
+['Asse z e origine A','Segna il punto A, il vertice della base davanti a sinistra. Da A traccia l’asse z, verticale.','Tieni la squadra di appoggio ben orizzontale. Usa il cateto verticale della squadra 30 e 60 gradi.',[L(A,P(0,0,118),'v')]],
+['Asse x a 30 gradi','Disponi la squadra con il cateto lungo appoggiato all’altra squadra. Il vertice di 30 gradi va in A, a sinistra. Traccia l’asse x lungo l’ipotenusa.','La linea sale verso destra.',[L(A,P(100,0),1)]],
+['Asse y a 30 gradi','Capovolgi la squadra da sinistra a destra, con il cateto lungo ancora appoggiato. Il vertice di 30 gradi va in A, a destra. Traccia l’asse y lungo l’ipotenusa.','La linea sale verso sinistra. Attenzione: tra x e y l’angolo diventa di 120 gradi. L’angolo retto reale non si conserva, a differenza dell’assonometria monometrica.',[L(A,P(0,70),2)]],
+['I punti B e D','Misura 80 millimetri sull’asse x e segna B. Misura 48 millimetri sull’asse y e segna D.','Parti sempre da A.',[],'BD'],
+['La base: il punto C','Per D traccia la parallela all’asse x. Per B traccia la parallela all’asse y. Le due linee si incontrano in C.','Per D usa la squadra come per l’asse x. Per B usala come per l’asse y. Sposta la squadra di appoggio fino al punto.',[L(D,C,1),L(B,C,2)],'C'],
+['Le altezze','Traccia le verticali da B, C e D. Sull’asse z misura 100 millimetri da A e segna E.','Le verticali sono tutte parallele all’asse z.',[L(B,P(80,0,108),'v'),L(C,P(80,48,108),'v'),L(D,P(0,48,108),'v')],'E'],
+['I punti H e F','Per E traccia la parallela all’asse y: trovi H. Poi per E traccia la parallela all’asse x: trovi F.','Prima la squadra come per l’asse y, poi come per l’asse x.',[L(E,H,2),L(E,F,1)],'HF'],
+['Chiudi la base superiore: G','Per H traccia la parallela all’asse x. Per F traccia la parallela all’asse y. Si incontrano in G.','Controlla: G deve stare anche sulla verticale di C. Devono incontrarsi tre linee.',[L(H,G,1),L(F,G,2)],'G'],
+['Spigoli visibili','Ripassa gli spigoli visibili a linea spessa continua.','E è il vertice più vicino a chi guarda dall’alto: EA, EF ed EH si vedono.',ink('EA EF EH AB AD BF DH HG FG','v')],
+['Spigoli nascosti','Ripassa gli spigoli nascosti, BC, CD e CG, a linea spessa tratteggiata.','Mantieni trattini e spazi regolari.',ink('BC CD CG','h')],
+['Il colore','Colora le tre facce visibili con toni diversi dello stesso colore.','Il lavoro è finito. Controlla che le linee siano pulite e le lettere leggibili.',[]]];
+let i=0,raf,run=0;
+const el=(n,a,p=$('s'))=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const j in a)e.setAttribute(j,a[j]);p.appendChild(e);return e};
+const line=(a,b,col,w,x={})=>el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:`var(${col})`,'stroke-width':w,...x});
+const txt=(s,x,y)=>el('text',{x,y}).textContent=s;
+const poly=(pts,f,o=1)=>el('polygon',{points:pts.join(' '),fill:f,'fill-opacity':o});
+function seg(s,t,cur){const[a,b,,y]=s,e=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ if(y=='h'){line(a,e,'--paper',5);line(a,e,cur?'--now':'--ink',3,{'stroke-dasharray':'11 7'})}
+ else line(a,e,cur?'--now':y=='v'?'--ink':'--thin',y=='v'?3.5:cur?2.5:1.4)}
+function square(s,m){const q=s[2],a=s[0],o=(1-m)*70,l=q=='v'?420:360;let p,base;
+ if(q==2){p=[[a[0],a[1]],[a[0]-l*c,a[1]],[a[0]-l*c,a[1]-l/2]];base=[a[0]-l*c,a[0],a[1]]}
+ else if(q==1){p=[[a[0],a[1]],[a[0]+l*c,a[1]],[a[0]+l*c,a[1]-l/2]];base=[a[0],a[0]+l*c,a[1]]}
+ else{const x=a[0]+l/2,y=a[1]+5;p=[[x,y],[x-l/2,y],[x-l/2,y-l*c]];base=[x-l/2-20,x+20,y]}
+ const g=el('g',{transform:`translate(${o},${o/3})`,opacity:m});
+ el('polygon',{points:p.join(' '),fill:'var(--sq)','fill-opacity':.22,stroke:'var(--sq)','stroke-width':1.5},g);
+ el('polygon',{points:`${base[0]},${base[2]} ${base[1]},${base[2]} ${(base[0]+base[1])/2},${base[2]+45}`,fill:'var(--sq)','fill-opacity':.45},g)}
+function ortho(){const g=(x,y,w,h)=>el('rect',{x,y,width:w,height:h,fill:'none',stroke:'var(--ink)','stroke-width':1.5});
+ txt('Proiezioni ortogonali',405,22);g(445,40,64,80);g(445,140,64,38);g(535,40,38,80);line([420,130],[590,130],'--thin',1);line([522,30],[522,190],'--thin',1);
+ txt('100',408,86);txt('48',418,165);txt('80',466,212);txt('D',431,145);txt('C',513,145);txt('A',431,192);txt('B',513,192)}
+function ref(){const O=[-80,650],X=[7,600],Y=[-167,600],Z=[-80,530];
+ line([-170,650],[20,650],'--thin',1.5,{'stroke-dasharray':'6 4'});[X,Y,Z].forEach(p=>line(O,p,'--ink',2));
+ const path=(d,col)=>el('path',{d,fill:'none',stroke:`var(${col})`,'stroke-width':3});
+ path('M-35 650A45 45 0 0 0 -41 627.5','--now'); path('M-125 650A45 45 0 0 1 -119 627.5','--sq');path('M-55.8 636A28 28 0 0 0 -104.2 636','--ink');
+ txt('30°',-30,643);txt('30°',-163,643);txt('120°',-75,614);txt('x',12,599);txt('y',-178,597);txt('z',-75,536);txt('Gli assi',-170,505)}
+function draw(t){$('s').innerHTML='';ortho();
+ const o=el('g',{transform:'translate(-575,0)'});[...$('s').children].forEach(e=>{if(e!==o)o.appendChild(e)});
+ ref();
+ if(i==11){poly([A,B,F,E],'var(--f1)');poly([A,D,H,E],'var(--f2)');poly([E,F,G,H],'var(--f3)')}
+ const n=S[i][3].length;
+ S.slice(0,i).forEach(s=>s[3].forEach(g=>seg(g,1)));
+ if(i==11){S[9][3].concat(S[10][3]).forEach(g=>seg(g,1))}
+ S[i][3].forEach((g,j)=>{const u=Math.max(0,Math.min(1,t*n-j)),m=Math.min(1,u/.4),d=Math.max(0,(u-.4)/.6);
+  if(d>0)seg(g,d,true);if(g[2]&&u>0&&(u<1||j==n-1))square(g,m)});
+ if(i){txt('z',P(0,0,118)[0]+8,P(0,0,118)[1])}
+ if(i>1)txt('x',P(104,0)[0],P(104,0)[1]);if(i>2)txt('y',P(0,74)[0]-8,P(0,74)[1]);
+ let names=i?'A':'';S.slice(0,i+1).forEach((s,j)=>{if(j<i||t>.95||!s[3].length)names+=s[4]||''});
+ const off={A:[-20,18],B:[9,14],C:[9,-6],D:[-22,4],E:[9,18],F:[9,-4],G:[5,-9],H:[-22,-4]};
+ for(const h of names){el('circle',{cx:V[h][0],cy:V[h][1],r:4,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.5});txt(h,V[h][0]+off[h][0],V[h][1]+off[h][1])}
+ if(i==4){txt('80',...P(40,-9));txt('48',...P(-10,24))}
+ if(i==6)txt('100',A[0]-38,A[1]-150);
+ if(i>3||(i==3&&t>.95)){el('path',{d:`M${P(17,0).join(' ')}A51 51 0 0 0 ${P(0,17).join(' ')}`,fill:'none',stroke:'var(--now)','stroke-width':i==3?4:2.5});el('text',{x:A[0]+6,y:A[1]-60,style:`fill:var(--now);font-size:${i==3?26:18}px`}).textContent='120°'}}
+function play(){cancelAnimationFrame(raf);const dur=2600*Math.max(1,S[i][3].length);let t0;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!S[i][3].length)return draw(1);
+ draw(0);raf=requestAnimationFrame(function f(now){t0??=now;const t=Math.min(1,(now-t0)/dur);draw(t);if(t<1)raf=requestAnimationFrame(f)})}
+const tts=window.speechSynthesis;
+function stop(){run++;tts&&tts.cancel()}
+function say(){if(!tts){$('msg').textContent='Questo browser non supporta la lettura vocale. Prova Chrome, Edge o Safari.';return}
+ stop();const id=run,v=tts.getVoices().find(v=>v.lang.startsWith('it'));
+ `${S[i][0]}. ${S[i][1]} ${S[i][2]}`.match(/[^.:]+(?:[.:](?!\s)[^.:]*)*[.:]?/g).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='it-IT';if(v)u.voice=v;u.rate=+$('rate').value;
+  u.onerror=e=>{if(id==run&&e.error!='interrupted'&&e.error!='canceled')$('msg').textContent='La voce non è partita. Apri la pagina in Chrome, Edge o Safari e controlla il volume.'};tts.speak(u)})}
+function go(j){stop();i=Math.max(0,Math.min(S.length-1,j));$('n').textContent=`Passo ${i+1} di ${S.length}`;$('t').textContent=S[i][0];$('d').textContent=S[i][1];$('tip').textContent=S[i][2];$('msg').textContent='';
+ $('prev').disabled=!i;$('next').disabled=i==S.length-1;play();if($('auto').checked)say()}
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('again').onclick=play;$('say').onclick=say;$('stop').onclick=stop;
+$('auto').onchange=e=>e.target.checked?say():stop();
+onkeydown=e=>{if(e.target.tagName=='SELECT')return;if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft')go(i-1)};
+go(0);
+</script></body></html>
